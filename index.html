@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paquin Institute of Mathematics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --paper: #faf9f7;
+            --accent: #2d4a3e;
+            --accent-light: #3d6a54;
+            --muted: #6b6b6b;
+            --border: #e0ded9;
+            --cream: #f5f3ef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 400;
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--ink);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--paper);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--ink);
+        }
+
+        /* Main content */
+        main {
+            padding-top: 70px;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 3.5rem 2rem 2.5rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: var(--ink);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 0.75rem;
+            font-weight: 300;
+        }
+
+        /* Section styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        /* Course cards */
+        .courses-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .course-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card .dates {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .course-details {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-details strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.9rem 2rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--ink);
+            color: var(--ink);
+        }
+
+        .btn-outline:hover {
+            background: var(--ink);
+            color: white;
+        }
+
+        /* Featured section */
+        .featured {
+            background: var(--cream);
+            padding: 2.5rem 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .featured-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* About page */
+        .about-intro {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .founder-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .founder-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+
+        .founder-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-title {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .credentials h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .credentials ul {
+            list-style: none;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .credentials li {
+            margin-bottom: 0.25rem;
+        }
+
+        .founder-bio p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+        }
+
+        .faq-item:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--accent);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 1000px;
+            padding-top: 1rem;
+        }
+
+        .faq-answer p {
+            margin-bottom: 1rem;
+            color: var(--muted);
+        }
+
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Course listing page */
+        .course-listing {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .course-listing:hover {
+            border-color: var(--accent);
+        }
+
+        .course-listing h3 {
+            margin-bottom: 0.25rem;
+        }
+
+        .course-listing .status {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .course-listing .coming-soon {
+            color: var(--muted);
+        }
+
+        /* Contact page */
+        .contact-content {
+            max-width: 600px;
+        }
+
+        .contact-email {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-block;
+            margin: 1.5rem 0 2rem;
+            border-bottom: 2px solid var(--accent);
+            transition: all 0.2s ease;
+        }
+
+        .contact-email:hover {
+            color: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+
+        /* Summer 2026 page */
+        .coming-soon-hero {
+            text-align: center;
+            padding: 8rem 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .coming-soon-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon-hero p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .founder-section {
+                grid-template-columns: 1fr;
+            }
+
+            .founder-sidebar {
+                position: static;
+            }
+
+            .course-listing {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Subtle decorative element */
+        .pi-symbol {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12rem;
+            color: var(--border);
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: -1;
+            opacity: 0.5;
+            user-select: none;
+        }
+
+        /* Course detail page */
+        .course-detail-header {
+            padding: 4rem 2rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .course-detail-header .back-link {
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        .course-detail-header .back-link:hover {
+            color: var(--accent);
+        }
+
+        .course-detail-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .course-detail-header .dates {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .course-detail-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .course-detail-content p {
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .course-detail-content .note {
+            font-style: italic;
+            color: var(--muted);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .course-detail-content .cta {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="#home" class="logo" data-page="home">Pi<span>Math</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" data-page="home" class="active">Home</a></li>
+                <li><a href="#courses" data-page="courses">Courses</a></li>
+                <li><a href="#summer2026" data-page="summer2026">Summer 2026</a></li>
+                <li><a href="#about" data-page="about">About</a></li>
+                <li><a href="#faq" data-page="faq">FAQ</a></li>
+                <li><a href="#contact" data-page="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Welcome to the Paquin Institute of Mathematics</h1>
+                <p>PiMath brings together math-circle exploration, advanced problem solving, and research-oriented inquiry in a cohesive, supportive learning experience.</p>
+                <p>Our courses are designed for high school students seeking rigorous, proof-based mathematics beyond the traditional curriculum. Exceptionally motivated middle school students are welcome to apply.</p>
+            </div>
+
+            <div class="featured">
+                <div class="featured-inner">
+                    <span class="section-title">Winter 2026 Schedule</span>
+                    
+                    <div class="courses-grid">
+                        <div class="course-card">
+                            <h3><a href="#course-apsp" data-page="course-apsp" style="color: inherit; text-decoration: none;">Advanced Problem Solving & Proof</a></h3>
+                            <div class="dates">January 25 – April 9, 2026</div>
+                            <div class="course-details">
+                                <strong>Course Meetings</strong><br>
+                                Sundays, 4:30–6:00 pm PT<br><br>
+                                <strong>Problem Solving Sessions</strong><br>
+                                Thursdays, 2:00–3:00 pm PT<br>
+                                Thursdays, 6:30–7:30 pm PT<br>
+                                <em style="font-size: 0.9rem; color: var(--muted);">Attend one or both</em>
+                            </div>
+                            <a href="#course-apsp" data-page="course-apsp" class="btn btn-outline" style="margin-right: 0.75rem;">Learn More</a>
+                            <a href="#" class="btn btn-primary">Apply Now</a>
+                        </div>
+
+                        <div class="course-card">
+                            <h3><a href="#course-tam" data-page="course-tam" style="color: inherit; text-decoration: none;">Transition to Advanced Mathematics</a></h3>
+                            <div class="dates">February 23 – April 27, 2026</div>
+                            <div class="course-details">
+                                <strong>Course Meetings</strong><br>
+                                Mondays, 12:00–1:15 pm PT<br>
+                                Wednesdays, 12:00–1:15 pm PT
+                            </div>
+                            <a href="#course-tam" data-page="course-tam" class="btn btn-outline" style="margin-right: 0.75rem;">Learn More</a>
+                            <a href="#" class="btn btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSES PAGE -->
+        <div id="courses" class="page">
+            <section>
+                <span class="section-title">Course Offerings</span>
+                <h2>Enrollment is limited to 12 students per course</h2>
+                <p style="color: var(--muted); margin-bottom: 3rem;">Small classes ensure high-contact mentorship, seminar-style discussion, and detailed feedback on problem solving and proof writing.</p>
+
+                <div class="course-listing">
+                    <div>
+                        <h3>Advanced Problem Solving & Proof</h3>
+                        <span class="status">Winter 2026 – Now Enrolling</span>
+                    </div>
+                    <a href="#" class="btn btn-outline">Apply</a>
+                </div>
+
+                <div class="course-listing">
+                    <div>
+                        <h3>Transition to Advanced Mathematics</h3>
+                        <span class="status">Winter 2026 – Now Enrolling</span>
+                    </div>
+                    <a href="#" class="btn btn-outline">Apply</a>
+                </div>
+
+                <div class="course-listing">
+                    <div>
+                        <h3>Number Theory I, II, and III</h3>
+                        <span class="status coming-soon">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="course-listing">
+                    <div>
+                        <h3>Group Theory</h3>
+                        <span class="status coming-soon">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="course-listing">
+                    <div>
+                        <h3>Research Seminar in Mathematics</h3>
+                        <span class="status coming-soon">Coming Soon</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Who Are These Courses For?</h2>
+                <p>PiMath courses are for students eager to explore mathematics beyond the traditional curriculum—students who enjoy thinking deeply about challenging problems. Our courses emphasize proof, structure, and mathematical reasoning, and are suited for those curious about <em>why</em> mathematics works, not just how to apply formulas.</p>
+                <p style="margin-top: 1rem;">The program is not focused on contest preparation, though many problems are comparable in depth to advanced olympiad-style questions. The emphasis is on long-term growth, clear written exposition, and sustained engagement with ideas.</p>
+                <p style="margin-top: 1rem;">Highly motivated middle school students are welcome to apply, particularly those with prior experience in proof-based mathematics. Our <em>Transition to Advanced Mathematics</em> course is designed specifically for advanced middle school students. Placement is based on readiness and interest rather than age or grade level.</p>
+            </section>
+        </div>
+
+        <!-- SUMMER 2026 PAGE -->
+        <div id="summer2026" class="page">
+            <div class="coming-soon-hero">
+                <h1>Summer 2026</h1>
+                <p>Course offerings coming soon.</p>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <section>
+                <span class="section-title">About PiMath</span>
+                <p class="about-intro">PiMath offers rigorous, proof-based mathematics programs designed to challenge and inspire motivated students. Drawing on traditions of math circles, advanced problem-solving seminars, and research-style inquiry, PiMath emphasizes deep understanding, creative reasoning, and mathematical communication. Students engage with rich problems and guided explorations that build both technical skill and intellectual independence, while benefiting from close mentorship and a supportive community.</p>
+            </section>
+
+            <section>
+                <div class="founder-section">
+                    <div class="founder-sidebar">
+                        <div class="founder-name">Dr. Dana Paquin</div>
+                        <div class="founder-title">Founder & Lead Instructor</div>
+                        
+                        <div class="credentials">
+                            <h4>Education</h4>
+                            <ul>
+                                <li>Ph.D. Mathematics, Stanford (2007)</li>
+                                <li>B.S. Mathematics, Davidson College (2002)</li>
+                            </ul>
+
+                            <h4>Current Positions</h4>
+                            <ul>
+                                <li>Senior Mathematics Instructor, Stanford OHS</li>
+                                <li>Director of Mathematics Curriculum, Stanford OHS</li>
+                                <li>Professor of Mathematics, Cal Poly SLO</li>
+                            </ul>
+
+                            <h4>Previous Appointments</h4>
+                            <ul>
+                                <li>Visiting Professor, UCLA</li>
+                                <li>Director, Stanford Math Circle</li>
+                                <li>Instructor, Art of Problem Solving</li>
+                            </ul>
+
+                            <h4>Research Areas</h4>
+                            <ul>
+                                <li>Geometric number theory</li>
+                                <li>Combinatorics & graph theory</li>
+                                <li>Mathematical biology</li>
+                                <li>Mathematical finance</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="founder-bio">
+                        <p>Dr. Dana Paquin is the founder and lead instructor of the Paquin Institute of Mathematics. She earned her Ph.D. in Mathematics from Stanford University in 2007 and is a Professor of Mathematics at California Polytechnic State University, San Luis Obispo. She currently serves as Senior Mathematics Instructor and Director of Mathematics Curriculum at Stanford University Online High School, where she designs curriculum and teaches proof-based courses and research seminars for highly talented students from around the world.</p>
+
+                        <p>Her academic work spans both pure and applied mathematics, including geometric number theory, combinatorics, graph theory, mathematical biology, and mathematical finance. She has authored numerous peer-reviewed publications and supervised over one hundred undergraduate and graduate research projects. A defining feature of her work is close collaboration with students, many of whom have published research, presented at conferences, and pursued advanced study in mathematics.</p>
+
+                        <p>In addition to her university teaching, Dr. Paquin has extensive experience in mathematics enrichment for advanced secondary students. She is a former Director of the Stanford Math Circle and has served as an instructor with Art of Problem Solving. She has developed and taught summer programs at Stanford, including courses through SUMaC, EPGY, and Stanford Pre-Collegiate Studies, with a focus on number theory, mathematical reasoning, and olympiad-style problem solving.</p>
+
+                        <p>Through PiMath, Dr. Paquin brings together the best elements of math circles, advanced problem-solving seminars, and research mentorship in a supportive, intellectually vibrant environment. Her teaching emphasizes proof, discovery, and mathematical communication, with the goal of helping students develop confidence, depth of understanding, and a lasting appreciation for mathematics.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FAQ PAGE -->
+        <div id="faq" class="page">
+            <section>
+                <span class="section-title">Frequently Asked Questions</span>
+                <h2>Everything you need to know</h2>
+
+                <div style="margin-top: 3rem;">
+                    <div class="faq-item">
+                        <div class="faq-question">Why PiMath?</div>
+                        <div class="faq-answer">
+                            <p>PiMath provides highly personalized, proof-based mathematics instruction in small groups, led directly by an experienced faculty mentor. The focus is on depth, rigor, and long-term growth—not competition or one-size-fits-all enrichment.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">How are PiMath courses different from other enrichment programs?</div>
+                        <div class="faq-answer">
+                            <p>PiMath is intentionally small, personal, and mentorship-driven. Courses are capped so each participant is known well as a mathematician and learner. Classes function more like a research seminar or apprenticeship: students receive frequent, individualized feedback on their mathematical thinking, proof writing, and exposition.</p>
+                            <p>Unlike programs focused on short-term problem solving or competition prep, PiMath emphasizes deep understanding, rigorous proof, and sustained intellectual growth. Students revisit ideas, refine arguments, explore extensions, and develop mathematical maturity at a pace that allows for genuine insight.</p>
+                            <p>Most importantly, PiMath is built around long-term mentorship. The goal is to support students across multiple years as they grow into independent thinkers—progressing to advanced topics, engaging in research, developing mathematical writing, or preparing for future academic opportunities.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">What is the class format?</div>
+                        <div class="faq-answer">
+                            <p>Courses are taught live online using interactive software designed for mathematical instruction—the same technology and pedagogy Dr. Paquin uses at Stanford Online High School and UCLA.</p>
+                            <p>Classes meet in small groups for active participation and individualized attention. Each course meets twice weekly: one structured session focused on new ideas, proofs, and guided problem-solving; and one office-hours–style meeting where students work through problems collaboratively, ask questions, and receive real-time feedback.</p>
+                            <p>Discussion and collaboration are highly encouraged. Students explain their reasoning, challenge assumptions, refine arguments, and learn from one another in a supportive, seminar-style environment.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Who are the courses for?</div>
+                        <div class="faq-answer">
+                            <p>PiMath courses are for highly motivated middle school and high school students eager to engage deeply with mathematics beyond the standard curriculum—students who enjoy asking why things work, writing and refining proofs, and thinking carefully about structure and ideas.</p>
+                            <p>PiMath is especially suited for students who are curious, persistent, and excited by challenging problems; who want to develop mathematical maturity, rigor, and clear exposition; who are interested in proof-based mathematics rather than contest preparation; and who thrive in small-group, discussion-driven environments.</p>
+                            <p>Placement is based on readiness and interest, not age or grade level.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Does PiMath offer credit?</div>
+                        <div class="faq-answer">
+                            <p>PiMath courses do not offer formal academic credit. PiMath is designed as a mentorship-driven enrichment experience rather than a credit-bearing program.</p>
+                            <p>That said, PiMath can play a meaningful role in a student's academic journey. Upon request, Dr. Paquin is happy to write detailed letters of recommendation, provide documentation of coursework and topics covered, and coordinate with schools for independent study arrangements.</p>
+                            <p>For students who continue over time, mentorship may include guidance toward advanced coursework, research projects, mathematical writing, and—when appropriate—conference presentations and peer-reviewed publications.</p>
+                            <p>Many students find that sustained research, high-level writing, and close mentorship carry significant weight in applications and future opportunities, even without formal credit.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">How much do courses cost?</div>
+                        <div class="faq-answer">
+                            <p>PiMath courses cost $1,200 per 10-week session. Each course meets twice per week, and all instruction, feedback, and mentorship are provided directly by Dr. Paquin.</p>
+                            <p>Tuition reflects the highly personalized nature of PiMath: small class sizes, frequent individual feedback on problem-solving and proof writing, live discussion-based meetings, and ongoing mentorship.</p>
+                            <p>Financial aid is available. Families are encouraged to apply regardless of financial circumstances. PiMath is committed to making advanced, proof-based mathematics accessible to motivated students.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Are class sessions recorded?</div>
+                        <div class="faq-answer">
+                            <p>Yes. All sessions are recorded and made available through the class webpage, along with annotated slides and lecture notes posted after each class.</p>
+                            <p>While live participation is strongly encouraged, students are not penalized for occasionally missing class. Students are always welcome to follow up with questions in subsequent sessions or during office hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">What is the expected time commitment?</div>
+                        <div class="faq-answer">
+                            <p>Students work on problem sets outside of class, designed to encourage deep thinking rather than high volume. There is no fixed hourly requirement—students may invest as much time as their schedule allows.</p>
+                            <p>Problems are intentionally open-ended, allowing engagement at different levels. The emphasis is on thoughtful engagement and growth, not completing every problem or keeping pace with others. Flexibility is built into the course for busy schedules.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">What is PiMath's philosophy?</div>
+                        <div class="faq-answer">
+                            <p>PiMath is built on the belief that learning mathematics well takes time, conversation, and trust. We value curiosity, persistence, clarity of thought, and joy in discovery.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- COURSE: TRANSITION TO ADVANCED MATHEMATICS -->
+        <div id="course-tam" class="page">
+            <div class="course-detail-header">
+                <a href="#courses" data-page="courses" class="back-link">← Back to Courses</a>
+                <h1>Transition to Advanced Mathematics</h1>
+                <div class="dates">Winter 2026 · February 23 – April 27</div>
+            </div>
+            <div class="course-detail-content">
+                <p>This 10-week course is designed for highly motivated middle school students who are curious about mathematics beyond the standard curriculum and eager to explore ideas in greater depth. The course emphasizes number theory, number systems, and geometry, with a strong focus on reasoning, pattern-finding, and clear mathematical explanation.</p>
+                
+                <p>Students will investigate rich problems involving divisibility, modular arithmetic, representations of numbers, geometric constructions, and spatial reasoning. Rather than accelerating through topics, the course prioritizes deep understanding, thoughtful problem solving, and the development of mathematical maturity. Students are encouraged to make conjectures, test ideas, explain their reasoning, and engage in collaborative discussion.</p>
+                
+                <p>The goal is not only to strengthen students' current mathematical foundations, but also to inspire confidence and excitement about advanced mathematics. By the end of the term, students will be better prepared—and more motivated—to pursue further mathematical study through PiMath, their home schools, and other advanced enrichment or research-oriented programs.</p>
+                
+                <p>This course serves as an invitation into deeper mathematical thinking and a first step toward long-term engagement with proof-based mathematics.</p>
+
+                <p class="note">Sample problem set coming soon.</p>
+
+                <div class="cta">
+                    <a href="#" class="btn btn-primary">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSE: ADVANCED PROBLEM SOLVING & PROOF -->
+        <div id="course-apsp" class="page">
+            <div class="course-detail-header">
+                <a href="#courses" data-page="courses" class="back-link">← Back to Courses</a>
+                <h1>Advanced Problem Solving & Proof</h1>
+                <div class="dates">Winter 2026 · January 25 – April 9</div>
+            </div>
+            <div class="course-detail-content">
+                <p>This course is designed for high school students ready to engage deeply with proof-based mathematics. Students will develop their ability to construct rigorous arguments, communicate mathematical ideas clearly, and tackle challenging problems across a range of topics.</p>
+                
+                <p>The course draws on techniques and ideas from number theory, combinatorics, and other areas of mathematics, with an emphasis on developing problem-solving intuition and proof-writing skill. Students will work through problems that require creativity, persistence, and careful reasoning—building the mathematical maturity needed for advanced coursework, competitions, and research.</p>
+                
+                <p>Weekly problem-solving sessions provide additional opportunities for collaborative work, discussion, and individualized feedback. Students are encouraged to present their ideas, ask questions, and learn from one another in a supportive, seminar-style environment.</p>
+
+                <p class="note">Sample problem set coming soon.</p>
+
+                <div class="cta">
+                    <a href="#" class="btn btn-primary">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page">
+            <section>
+                <span class="section-title">Contact</span>
+                <div class="contact-content">
+                    <h2>Get in touch</h2>
+                    <p>For questions about courses, enrollment, financial aid, or anything else, please reach out directly.</p>
+                    <a href="mailto:paquin@paquinmath.org" class="contact-email">paquin@paquinmath.org</a>
+                    <p style="color: var(--muted);">Dr. Paquin personally responds to all inquiries. Individual pathways and questions are always welcome.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">Paquin Institute of Mathematics</div>
+            <div class="footer-text">© 2026 PiMath. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        document.querySelectorAll('[data-page]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                
+                // Update active states
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                
+                document.getElementById(pageId).classList.add('active');
+                link.classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Update URL
+                history.pushState(null, '', '#' + pageId);
+            });
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isOpen = item.classList.contains('open');
+                
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                
+                // Toggle current
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // Handle initial hash
+        if (window.location.hash) {
+            const pageId = window.location.hash.substring(1);
+            const page = document.getElementById(pageId);
+            if (page) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                page.classList.add('active');
+                document.querySelector(`[data-page="${pageId}"]`)?.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
